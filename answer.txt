@@ -1,0 +1,19 @@
+The script I used to test the transfer times of various file sizes is in: test.sh
+
+The plot of transfer time versus file size is in: plot.png
+
+Here is data:
+
+Size	Time(s)
+1K	    1.03
+10K	    1.06
+100K	1.14
+1M      1.81
+10M 	6.31
+100M	24.26
+
+We can see that lower file sizes at 1M or below tend to stay around the 1 second mark with increased file size only slightly increasing transfer time
+, while the larger file sizes abruptly scale the time up in a linear fashion, with a 10x increase in file size corresponding to an approximate 4x 
+increase in time. The reason behind this is that at lower file sizes, the time for completion is largely dominated by a fixed initial overhead, such as
+the time it takes to initialize or startup the program, which we can see to be about 1 second exactly. While the actual time to transfer does play an impact,
+it only starts to overshadow the initial overhead at sizes of 1M or above, which is why we see largely linear scaling of time versus size from thereon.
